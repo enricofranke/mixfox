@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0b">
+<title>Mixfox – Free Volume Mixer for Mac: Per-App Volume Control</title>
+<meta name="description" content="Mixfox is a free, open-source volume mixer for Mac. Control the volume of individual apps from the menu bar: turn a call down, keep the video loud. No audio driver.">
+<meta name="author" content="Enrico Franke">
+<link rel="canonical" href="https://mixfox.enricofranke.com/">
+<link rel="alternate" hreflang="en" href="https://mixfox.enricofranke.com/">
+<link rel="alternate" hreflang="de" href="https://mixfox.enricofranke.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://mixfox.enricofranke.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mixfox – a volume mixer for your Mac">
+<meta property="og:description" content="A slider for every app, in the menu bar. Turn a call down and keep the video loud. Free, open source, no audio driver.">
+<meta property="og:url" content="https://mixfox.enricofranke.com/">
+<meta property="og:site_name" content="Enrico Franke">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image" content="https://mixfox.enricofranke.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mixfox: per-app volume for macOS, in the menu bar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@EnricoFran9383">
+<meta name="twitter:title" content="Mixfox – a volume mixer for your Mac">
+<meta name="twitter:description" content="A slider for every app, in the menu bar. Free, open source, no audio driver.">
+<meta name="twitter:image" content="https://mixfox.enricofranke.com/assets/og.jpg">
+<link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Enrico Franke", "item": "https://enricofranke.com/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Open Source", "item": "https://enricofranke.com/en/#opensource" },
+        { "@type": "ListItem", "position": 3, "name": "Mixfox", "item": "https://mixfox.enricofranke.com/" }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mixfox.enricofranke.com/#app",
+      "name": "Mixfox",
+      "alternateName": ["Mixfox volume mixer", "Mac volume mixer"],
+      "description": "Free, open-source volume mixer for macOS. A menu bar app that gives every app its own volume slider and mute button, without an audio driver.",
+      "url": "https://mixfox.enricofranke.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14.2 or later",
+      "softwareVersion": "0.1.0",
+      "datePublished": "2026-11-29",
+      "downloadUrl": "https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip",
+      "installUrl": "https://mixfox.enricofranke.com/#install",
+      "screenshot": "https://mixfox.enricofranke.com/assets/screenshot-en.png",
+      "image": "https://mixfox.enricofranke.com/assets/icon-512.png",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "license": "https://opensource.org/licenses/MIT",
+      "inLanguage": ["en", "de"],
+      "sameAs": "https://github.com/enricofranke/mixfox",
+      "author": {
+        "@type": "Person",
+        "name": "Enrico Franke",
+        "url": "https://enricofranke.com/",
+        "sameAs": "https://github.com/enricofranke"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does macOS have a built-in volume mixer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. On a Mac all apps share one output volume, and there is no built-in control for the volume of individual apps. You need an extra app such as Mixfox for that." } },
+        { "@type": "Question", "name": "How do I lower Zoom's volume without lowering everything else on my Mac?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Start Mixfox, open it from the menu bar and drag the slider in the Zoom row down. The Mac's own volume stays where it is, so music, videos and other apps keep playing at the same level. The same works for any other app that plays sound." } },
+        { "@type": "Question", "name": "Is Mixfox free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Mixfox is open source under the MIT license. There is no account, no subscription and no paid version." } },
+        { "@type": "Question", "name": "Does Mixfox record my audio?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. macOS asks for the System Audio Recording permission because that is what allows one app to take over the sound of another. Mixfox passes the audio straight on to your output device at the volume you set. Nothing is recorded, stored or sent anywhere." } },
+        { "@type": "Question", "name": "Does Mixfox install an audio driver?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Mixfox uses Core Audio process taps, which are part of macOS since version 14.2. It installs no driver and no virtual audio device, and your output device stays what it is. If Mixfox quits, every app is back at its normal volume." } },
+        { "@type": "Question", "name": "Which macOS versions does Mixfox support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "macOS 14.2 or later. Mixfox is developed and tested on macOS 26 on Apple silicon. The download also contains an Intel build, which is untested." } },
+        { "@type": "Question", "name": "Can Mixfox make an app louder than 100%?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The sliders only turn apps down. To make one app stand out, turn the others down and raise the Mac's volume." } },
+        { "@type": "Question", "name": "How do I uninstall Mixfox?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Quit Mixfox and move Mixfox.app to the Trash. With Homebrew, run brew uninstall --cask mixfox. Nothing else was installed." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<header class="site-header">
+  <a class="brand" href="https://enricofranke.com/en/">EF<span>/</span>enrico&nbsp;franke</a>
+  <div class="head-right">
+    <nav class="head-nav" aria-label="Page navigation">
+      <a href="#install">INSTALL</a>
+      <a href="#how">HOW IT WORKS</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">GITHUB ↗</a>
+    </nav>
+    <div class="lang">
+      <a href="/de/" hreflang="de" aria-label="Deutsch">DE</a>
+      <a href="/" hreflang="en" aria-label="English" aria-current="page">EN</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="https://enricofranke.com/en/">START</a></li>
+      <li><a href="https://enricofranke.com/en/#opensource">OPEN SOURCE</a></li>
+      <li aria-current="page">MIXFOX</li>
+    </ol>
+  </nav>
+
+  <section class="hero mid">
+    <div>
+      <img class="app-icon" src="/assets/icon-180.png" alt="" width="76" height="76">
+      <div class="kicker">OPEN SOURCE · MACOS · MIT</div>
+      <h1 class="long">Mixfox: a volume mixer for your Mac, with a slider for every app</h1>
+      <p class="lead"><strong>Mixfox</strong> sits in the menu bar and lets you control the volume of individual apps. Turn the call down and keep the video loud, or mute one app without touching the rest. Free, open source, and without an audio driver.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip">DOWNLOAD FOR MAC ↓</a>
+        <a class="btn btn-ghost" href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">VIEW ON GITHUB ↗</a>
+      </div>
+      <p class="dl-note">Version 0.1.0 for macOS 14.2 or later, Apple silicon and Intel. Signed with a Developer ID and notarized by Apple.</p>
+    </div>
+    <div>
+      <figure class="media shot">
+        <div class="frame">
+          <img src="/assets/screenshot-en.png" alt="The Mixfox menu on macOS: output and input device with their volume, and below them one volume slider and mute button per app" width="340" height="413">
+        </div>
+        <figcaption>THE MIXFOX MENU, RENDERED BY THE APP ITSELF WITH EXAMPLE DEVICES AND APPS</figcaption>
+      </figure>
+      <div class="term">
+        <div class="term-bar"><span>HOMEBREW</span><button type="button" class="copy-btn" data-copy="cmd-hero" data-done="COPIED">COPY</button></div>
+        <pre id="cmd-hero"><span class="t-p">$ </span>brew install --cask enricofranke/tap/mixfox</pre>
+      </div>
+      <p class="status"><b>STATUS: FIRST RELEASE (v0.1.0)</b> · MACOS 14.2+ · NOT AFFILIATED WITH APPLE</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div><b>0</b><span>AUDIO DRIVERS OR VIRTUAL DEVICES INSTALLED</span></div>
+    <div><b>1.4 MB</b><span>APP SIZE, APPLE SILICON AND INTEL IN ONE</span></div>
+    <div><b>14.2+</b><span>MACOS VERSION IT NEEDS</span></div>
+    <div><b>EN + DE</b><span>FOLLOWS THE LANGUAGE OF YOUR MAC</span></div>
+  </div>
+
+  <section class="sec" id="why">
+    <div class="sec-head"><h2>macOS has one volume for everything</h2><span>01</span></div>
+    <div class="cols">
+      <div class="prose">
+        <p>On a Mac every app shares one volume. If the call is too loud and the video next to it is too quiet, the volume keys change both. <strong>macOS has no built-in way to control the volume of individual apps.</strong></p>
+        <p>Mixfox started exactly there: in a video call that was too loud, next to a video that was too quiet.</p>
+      </div>
+      <div class="prose">
+        <p>Mixfox adds the missing volume mixer to the menu bar. Every app that plays sound gets its own slider and a mute button, and the output and input device sit in the same menu.</p>
+        <p>It uses a part of macOS that exists since version 14.2, so <strong>nothing gets installed into your system</strong>: no audio driver, no virtual output device, no restart.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <div class="sec-head"><h2>Per-app volume control from the menu bar</h2><span>02</span></div>
+    <div class="features">
+      <div><span class="n">01</span><h3>A slider for every app</h3><p>Every app that plays sound shows up with its own volume slider and a mute button. Apps at 100% are not touched at all.</p></div>
+      <div><span class="n">02</span><h3>Devices in the same menu</h3><p>Switch the output and input device and set their volume without opening System Settings.</p></div>
+      <div><span class="n">03</span><h3>Remembers your levels</h3><p>The volume you set for an app is saved and applied again the next time it plays.</p></div>
+      <div><span class="n">04</span><h3>No audio driver</h3><p>No driver, no virtual audio device, no restart of the sound system. Your output device stays what it is.</p></div>
+      <div><span class="n">05</span><h3>Fails safe</h3><p>If Mixfox quits or crashes, every app is back at its normal volume right away. No app stays silent.</p></div>
+      <div><span class="n">06</span><h3>Menu bar or window</h3><p>Mixfox lives in the menu bar. Open it a second time and the same mixer appears as a small window, in case the icon hides behind the notch.</p></div>
+      <div><span class="n">07</span><h3>English and German</h3><p>The app follows the language of your Mac.</p></div>
+      <div><span class="n">08</span><h3>Small and open</h3><p>About 1,400 lines of Swift, no dependencies, MIT license. You can read all of it.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="sec-head"><h2>Install Mixfox</h2><span>03</span></div>
+    <div class="cols">
+      <ul class="limits">
+        <li><span>01</span><div><a href="https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip">Download Mixfox.zip</a>, unpack it and move <strong>Mixfox.app</strong> to your Applications folder. Or use the Homebrew command below.</div></li>
+        <li><span>02</span><div>Start Mixfox. A slider icon appears in the menu bar.</div></li>
+        <li><span>03</span><div>macOS asks whether Mixfox may record system audio. Allow it: this permission is what lets one app change the volume of another. Mixfox records and stores nothing.</div></li>
+        <li><span>04</span><div>Open the menu and drag the slider of the app that is too loud.</div></li>
+      </ul>
+      <div>
+        <div class="term">
+          <div class="term-bar"><span>HOMEBREW</span><button type="button" class="copy-btn" data-copy="cmd-brew" data-done="COPIED">COPY</button></div>
+          <pre id="cmd-brew"><span class="t-p">$ </span>brew install --cask enricofranke/tap/mixfox</pre>
+        </div>
+        <div class="term">
+          <div class="term-bar"><span>FROM SOURCE (NEEDS XCODE)</span><button type="button" class="copy-btn" data-copy="cmd-source" data-done="COPIED">COPY</button></div>
+          <pre id="cmd-source"><span class="t-p">$ </span>git clone https://github.com/enricofranke/mixfox.git
+<span class="t-p">$ </span>cd mixfox
+<span class="t-p">$ </span>./build.sh install</pre>
+        </div>
+        <p class="note">To remove it, quit Mixfox and move the app to the Trash, or run <code>brew uninstall --cask mixfox</code>. Nothing else was installed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="one-app">
+    <div class="sec-head"><h2>Turn one app down without lowering everything else</h2><span>04</span></div>
+    <div class="cols">
+      <ul class="limits">
+        <li><span>01</span><div>Start the call as usual. Zoom, or any other app that plays sound, appears in Mixfox with its own row.</div></li>
+        <li><span>02</span><div>Open Mixfox from the menu bar and drag that app's slider down.</div></li>
+        <li><span>03</span><div>Leave the Mac's own volume where it is. Music, videos and every other app keep playing at the same level.</div></li>
+        <li><span>04</span><div>The next time the app plays sound, Mixfox applies the volume you set again.</div></li>
+      </ul>
+      <div class="prose">
+        <p>The classic case is a video call: you want the call quieter, but the music or the video should stay as it is. <strong>Mixfox was built and first used during a Zoom call.</strong></p>
+        <p>It works the same way for any app that plays sound through macOS: call apps, browsers, music players, games.</p>
+        <p>A browser counts as one app, so all of its tabs share one slider.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="sec-head"><h2>How it works: Core Audio process taps, no audio driver</h2><span>05</span></div>
+    <div class="cols">
+      <ul class="limits">
+        <li><span>01</span><div>For every app you turn down, Mixfox creates a <strong>tap</strong> on that app's audio. The tap mutes the app's own output, but only while Mixfox is reading it.</div></li>
+        <li><span>02</span><div>It builds a private device out of the app's output device plus that tap. Nothing shows up in your list of sound devices.</div></li>
+        <li><span>03</span><div>On the audio thread it copies the tapped sound to the output device, multiplied by the level from the slider.</div></li>
+      </ul>
+      <div class="prose">
+        <p>Older volume mixers for the Mac install a virtual audio device and route all sound through it. Process taps, which Apple added in macOS 14.2, make that unnecessary.</p>
+        <p>Helper processes, such as a browser's audio service, count towards the app that owns them. Two minutes after an app goes quiet its tap is removed again, <strong>so the Mac can still go to sleep on its own</strong>.</p>
+        <p>The source code is on <a href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="good-to-know">
+    <div class="sec-head"><h2>Good to know</h2><span>06</span></div>
+    <table class="table">
+      <tr><th>RECORDING INDICATOR</th><td>While an app is turned down, macOS shows its audio recording indicator. That is the tap. Mixfox stores nothing.</td></tr>
+      <tr><th>DELAY</th><td>An app you turned down plays about one audio buffer later than it otherwise would.</td></tr>
+      <tr><th>NO BOOST</th><td>The sliders only turn apps down. There is no boost above 100%.</td></tr>
+      <tr><th>AFTER SILENCE</th><td>When a turned-down app starts playing after more than two minutes of silence, a brief moment can come through at full volume before the tap is back.</td></tr>
+      <tr><th>INTEL MACS</th><td>The download contains an Intel build, but Mixfox has only been tested on Apple silicon.</td></tr>
+      <tr><th>MAC APP STORE</th><td>Mixfox uses two private macOS calls, one to check the audio permission and one to find the app a helper process belongs to. That rules out the App Store.</td></tr>
+    </table>
+  </section>
+
+  <section class="sec faq" id="faq">
+    <div class="sec-head"><h2>Frequently asked questions</h2><span>07</span></div>
+    <div>
+      <details open>
+        <summary>Does macOS have a built-in volume mixer?</summary>
+        <div class="a"><p>No. On a Mac all apps share one output volume, and there is no built-in control for the volume of individual apps. You need an extra app such as Mixfox for that.</p></div>
+      </details>
+      <details>
+        <summary>How do I lower Zoom's volume without lowering everything else on my Mac?</summary>
+        <div class="a"><p>Start Mixfox, open it from the menu bar and drag the slider in the Zoom row down. The Mac's own volume stays where it is, so music, videos and other apps keep playing at the same level. The same works for any other app that plays sound.</p></div>
+      </details>
+      <details>
+        <summary>Is Mixfox free?</summary>
+        <div class="a"><p>Yes. Mixfox is open source under the MIT license. There is no account, no subscription and no paid version.</p></div>
+      </details>
+      <details>
+        <summary>Does Mixfox record my audio?</summary>
+        <div class="a"><p>No. macOS asks for the System Audio Recording permission because that is what allows one app to take over the sound of another. Mixfox passes the audio straight on to your output device at the volume you set. Nothing is recorded, stored or sent anywhere.</p></div>
+      </details>
+      <details>
+        <summary>Does Mixfox install an audio driver?</summary>
+        <div class="a"><p>No. Mixfox uses Core Audio process taps, which are part of macOS since version 14.2. It installs no driver and no virtual audio device, and your output device stays what it is. If Mixfox quits, every app is back at its normal volume.</p></div>
+      </details>
+      <details>
+        <summary>Which macOS versions does Mixfox support?</summary>
+        <div class="a"><p>macOS 14.2 or later. Mixfox is developed and tested on macOS 26 on Apple silicon. The download also contains an Intel build, which is untested.</p></div>
+      </details>
+      <details>
+        <summary>Can Mixfox make an app louder than 100%?</summary>
+        <div class="a"><p>No. The sliders only turn apps down. To make one app stand out, turn the others down and raise the Mac's volume.</p></div>
+      </details>
+      <details>
+        <summary>How do I uninstall Mixfox?</summary>
+        <div class="a"><p>Quit Mixfox and move Mixfox.app to the Trash. With Homebrew, run <code>brew uninstall --cask mixfox</code>. Nothing else was installed.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="author">
+    <div class="cta-box">
+      <div>
+        <h2>Made by Enrico Franke</h2>
+        <p>I'm a founder from the Lake Constance region and I build software products. When a tool I need doesn't exist the way I want it, I build it and put it online. Mixfox is one of those. Contributions are welcome; for larger changes please open an issue first.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">REPOSITORY ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/enricofranke/mixfox/issues" target="_blank" rel="noopener">ISSUES ↗</a>
+        <a class="btn btn-ghost" href="https://enricofranke.com/en/#opensource">MORE PROJECTS</a>
+      </div>
+    </div>
+    <p class="disclaimer">Mixfox is not affiliated with Apple, Zoom or the makers of any app shown on this page. App names and icons belong to their owners. MIT license.</p>
+  </section>
+
+  <footer class="site-footer">
+    <span>© 2026 ENRICO FRANKE</span>
+    <nav aria-label="Legal">
+      <a href="https://enricofranke.com/impressum.html">IMPRINT</a>
+      <a href="https://enricofranke.com/datenschutz.html">PRIVACY</a>
+    </nav>
+    <span>LAKE CONSTANCE, GERMANY</span>
+  </footer>
+</main>
+<script src="/assets/main.js?v=1" defer></script>
+</body>
+</html>

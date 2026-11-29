@@ -5,7 +5,8 @@
 <h1 align="center">Mixfox</h1>
 
 <p align="center">
-  Per-app volume for macOS, in the menu bar. No audio driver.
+  Per-app volume for macOS, in the menu bar. No audio driver.<br>
+  <a href="https://mixfox.enricofranke.com/">mixfox.enricofranke.com</a>
 </p>
 
 <p align="center">
@@ -25,12 +26,19 @@ macOS has one volume for everything. Mixfox gives every app its own slider, so y
 
 ## Requirements
 
-- macOS 14.2 or later. Developed and tested on macOS 26 on Apple silicon.
-- Xcode, to build it
+macOS 14.2 or later. Developed and tested on macOS 26 on Apple silicon. The download also contains an Intel build, which is untested.
 
 ## Install
 
-There is no download yet. You build it yourself, which takes about a minute:
+With [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask enricofranke/tap/mixfox
+```
+
+Or [download Mixfox.zip](https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip), unpack it and move `Mixfox.app` to your Applications folder. The app is signed with a Developer ID and notarized by Apple.
+
+Or build it yourself, which needs Xcode and takes about a minute:
 
 ```sh
 git clone https://github.com/enricofranke/mixfox.git
@@ -38,13 +46,11 @@ cd mixfox
 ./build.sh install
 ```
 
-This builds `Mixfox.app`, copies it to `/Applications` and starts it. Look for the slider icon in the menu bar.
-
-If the menu bar is full and the icon ends up hidden behind the notch, open Mixfox again (Spotlight, Finder or `open -a Mixfox`): while it is running, that shows the same mixer as a small window.
+Start Mixfox and look for the slider icon in the menu bar. If the menu bar is full and the icon ends up hidden behind the notch, open Mixfox again (Spotlight, Finder or `open -a Mixfox`): while it is running, that shows the same mixer as a small window.
 
 On the first start macOS asks whether Mixfox may record system audio. That permission is what allows one app to take over the sound of another. Mixfox records nothing and stores nothing; it passes the audio straight on to your speakers at the volume you set.
 
-To remove it: quit Mixfox, delete `/Applications/Mixfox.app` and run `defaults delete ai.ezfox.mixfox`.
+To remove it: quit Mixfox and move `Mixfox.app` to the Trash, or run `brew uninstall --cask mixfox`.
 
 ## How it works
 
@@ -90,6 +96,8 @@ open -n -W build/Mixfox.app --args --snapshot /tmp/menu.png demo
 ```
 
 The running app logs when taps start and stop to `~/Library/Logs/Mixfox.log`.
+
+`tools/release.sh` makes the download: a universal build, signed with a Developer ID and notarized. The website in `site/` is plain HTML and CSS, served by Cloudflare; `npx wrangler deploy` publishes it.
 
 ## License
 

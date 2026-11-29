@@ -1,0 +1,8 @@
+// The landing page at mixfox.enricofranke.com: static files from site/, served by Cloudflare.
+// Deploy with: npx wrangler deploy
+{
+  "name": "mixfox-website",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "mixfox.enricofranke.com", "custom_domain": true }]
+}
