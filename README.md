@@ -40,6 +40,8 @@ cd mixfox
 
 This builds `Mixfox.app`, copies it to `/Applications` and starts it. Look for the slider icon in the menu bar.
 
+If the menu bar is full and the icon ends up hidden behind the notch, open Mixfox again (Spotlight, Finder or `open -a Mixfox`): while it is running, that shows the same mixer as a small window.
+
 On the first start macOS asks whether Mixfox may record system audio. That permission is what allows one app to take over the sound of another. Mixfox records nothing and stores nothing; it passes the audio straight on to your speakers at the volume you set.
 
 To remove it: quit Mixfox, delete `/Applications/Mixfox.app` and run `defaults delete ai.ezfox.mixfox`.

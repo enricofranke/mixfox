@@ -16,6 +16,34 @@ struct MixfoxApp: App {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// Posted by a second launch so the running instance shows its window.
+    private static let showNotification = Notification.Name("ai.ezfox.mixfox.show")
+    private var window: NSWindow?
+
+    /// Opening the app again while it runs shows the mixer as a window. The menu bar icon
+    /// can end up hidden behind the notch when the menu bar is full.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showWindow()
+        return false
+    }
+
+    private func showWindow() {
+        if window == nil {
+            let controller = NSHostingController(rootView: MixerView().environmentObject(Mixer.shared))
+            controller.sizingOptions = [.preferredContentSize]
+            let window = NSWindow(contentViewController: controller)
+            window.title = "Mixfox"
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.level = .floating
+            window.center()
+            self.window = window
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        window?.makeKeyAndOrderFront(nil)
+        Log.write("window shown")
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         let args = CommandLine.arguments
         if let index = args.firstIndex(of: "--selftest"), args.count > index + 2, let pid = pid_t(args[index + 1]) {
@@ -28,8 +56,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if let bundleID = Bundle.main.bundleIdentifier,
            NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).count > 1 {
+            DistributedNotificationCenter.default().postNotificationName(Self.showNotification, object: nil,
+                                                                         userInfo: nil, deliverImmediately: true)
             NSApp.terminate(nil)
             return
+        }
+        DistributedNotificationCenter.default().addObserver(forName: Self.showNotification, object: nil,
+                                                            queue: .main) { [weak self] _ in
+            self?.showWindow()
         }
         Mixer.shared.start()
     }
