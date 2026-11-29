@@ -1,10 +1,16 @@
 #!/bin/bash
 # Builds build/Mixfox.app. With "install": also copies it to /Applications and starts it.
+# For a download others can open without warnings, see tools/release.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-swift build -c release
-BIN="$(swift build -c release --show-bin-path)/Mixfox"
+# MIXFOX_UNIVERSAL=1 builds for Apple silicon and Intel in one binary.
+ARCH_FLAGS=""
+if [ "${MIXFOX_UNIVERSAL:-}" = "1" ]; then ARCH_FLAGS="--arch arm64 --arch x86_64"; fi
+# shellcheck disable=SC2086
+swift build -c release $ARCH_FLAGS
+# shellcheck disable=SC2086
+BIN="$(swift build -c release $ARCH_FLAGS --show-bin-path)/Mixfox"
 
 if [ ! -f Resources/AppIcon.icns ]; then
     TMP="$(mktemp -d)"
