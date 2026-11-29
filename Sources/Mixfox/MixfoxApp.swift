@@ -50,8 +50,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             SelfTest.run(pid: pid, outPath: args[index + 2], deviceName: args.count > index + 3 ? args[index + 3] : nil)
             return
         }
+        if let index = args.firstIndex(of: "--snapshot-frames"), args.count > index + 1 {
+            let scale = args.dropFirst(index + 2).compactMap { Double($0) }.first.map { CGFloat(min(max($0, 1), 8)) }
+            Snapshot.runFrames(directory: args[index + 1], scale: scale)
+            return
+        }
         if let index = args.firstIndex(of: "--snapshot"), args.count > index + 1 {
-            Snapshot.run(path: args[index + 1], demo: args.contains("demo"))
+            let scale = args.dropFirst(index + 2).compactMap { Double($0) }.first.map { CGFloat(min(max($0, 1), 8)) }
+            Snapshot.run(path: args[index + 1], demo: args.contains("demo"), scale: scale)
             return
         }
         if let bundleID = Bundle.main.bundleIdentifier,

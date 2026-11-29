@@ -144,6 +144,18 @@ final class Mixer: ObservableObject {
         }
     }
 
+    /// Moves the demo rows, for the frames of an animation.
+    func setDemo(zoom: Double, music: Double, discordMuted: Bool) {
+        for index in rows.indices {
+            switch rows[index].id {
+            case "us.zoom.xos": rows[index].volume = zoom
+            case "com.apple.Music": rows[index].volume = music
+            case "com.hnc.Discord": rows[index].muted = discordMuted
+            default: break
+            }
+        }
+    }
+
     func shutdown() {
         for session in sessions.values { session.stop() }
         sessions.removeAll()

@@ -104,39 +104,131 @@ enum SelfTest {
     }
 }
 
-/// `Mixfox --snapshot <png path>`: renders the menu content off screen, without touching any audio.
+/// `Mixfox --snapshot <png path> [demo] [scale]` renders the menu content off screen, without touching any audio.
+/// `Mixfox --snapshot-frames <directory> [scale]` renders a short demo sequence as numbered PNGs, for an animation.
 enum Snapshot {
+    /// Reports itself as the key window, so the controls draw in their active look
+    /// without the app having to come to the front.
+    private final class ActiveLookWindow: NSWindow {
+        override var isKeyWindow: Bool { true }
+        override var isMainWindow: Bool { true }
+    }
+
+    private static let cornerRadius: CGFloat = 12
     private static var window: NSWindow?
 
     /// With `demo` the menu shows made-up devices and apps, for screenshots.
-    static func run(path: String, demo: Bool) {
+    /// `scale` is pixels per point; nil means the scale of the screen.
+    static func run(path: String, demo: Bool, scale: CGFloat? = nil) {
         let mixer = Mixer.shared
         mixer.dryRun = true
         if demo { mixer.loadDemo() } else { mixer.start() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            let view = NSHostingView(rootView: MixerView().environmentObject(mixer)
-                .background(Color(nsColor: .windowBackgroundColor))
-                .clipShape(RoundedRectangle(cornerRadius: 12)))
-            let size = view.fittingSize
-            let window = NSWindow(contentRect: NSRect(x: -10_000, y: -10_000, width: size.width, height: size.height),
-                                  styleMask: [.borderless], backing: .buffered, defer: false)
-            window.isOpaque = false
-            window.backgroundColor = .clear
-            if demo { window.appearance = NSAppearance(named: .darkAqua) }
-            window.contentView = view
-            window.orderFrontRegardless()
-            self.window = window
+            let view = show(mixer: mixer, demo: demo)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                view.layoutSubtreeIfNeeded()
-                guard let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { exit(1) }
-                view.cacheDisplay(in: view.bounds, to: rep)
-                guard let png = rep.representation(using: .png, properties: [:]) else { exit(1) }
-                do {
-                    try png.write(to: URL(fileURLWithPath: path))
-                    exit(0)
-                } catch {
-                    exit(1)
+                exit(write(view, scale: scale, to: path) ? 0 : 1)
+            }
+        }
+    }
+
+    /// Six seconds at 20 frames per second: Zoom goes down, Music goes down, Discord is muted, everything returns.
+    static func runFrames(directory: String, scale: CGFloat? = nil) {
+        let mixer = Mixer.shared
+        mixer.loadDemo()
+
+        typealias State = (zoom: Double, music: Double, discordMuted: Bool)
+        var states: [State] = []
+        func hold(_ state: State, frames: Int) { states += Array(repeating: state, count: frames) }
+        func glide(from a: State, to b: State, frames: Int) {
+            for frame in 1...frames {
+                let t = Double(frame) / Double(frames)
+                let eased = t * t * (3 - 2 * t)
+                states.append((a.zoom + (b.zoom - a.zoom) * eased, a.music + (b.music - a.music) * eased, b.discordMuted))
+            }
+        }
+        let start: State = (1, 1, false), zoomDown: State = (0.3, 1, false)
+        let musicDown: State = (0.3, 0.65, false), muted: State = (0.3, 0.65, true)
+        hold(start, frames: 14)
+        glide(from: start, to: zoomDown, frames: 22)
+        hold(zoomDown, frames: 12)
+        glide(from: zoomDown, to: musicDown, frames: 16)
+        hold(musicDown, frames: 10)
+        hold(muted, frames: 32)
+        glide(from: muted, to: start, frames: 14)
+
+        mixer.setDemo(zoom: start.zoom, music: start.music, discordMuted: start.discordMuted)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            let view = show(mixer: mixer, demo: true)
+            func step(_ index: Int) {
+                guard index < states.count else { exit(0) }
+                mixer.setDemo(zoom: states[index].zoom, music: states[index].music, discordMuted: states[index].discordMuted)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+                    let path = String(format: "%@/frame-%03d.png", directory, index)
+                    guard write(view, scale: scale, to: path) else { exit(1) }
+                    step(index + 1)
                 }
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { step(0) }
+        }
+    }
+
+    private static func show(mixer: Mixer, demo: Bool) -> NSView {
+        let view = NSHostingView(rootView: MixerView().environmentObject(mixer)
+            .background(Color(nsColor: .windowBackgroundColor))
+            .clipShape(RoundedRectangle(cornerRadius: cornerRadius)))
+        let size = view.fittingSize
+        let window = ActiveLookWindow(contentRect: NSRect(x: -10_000, y: -10_000, width: size.width, height: size.height),
+                                      styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isOpaque = false
+        window.backgroundColor = .clear
+        if demo { window.appearance = NSAppearance(named: .darkAqua) }
+        window.contentView = view
+        window.orderFrontRegardless()
+        self.window = window
+        return view
+    }
+
+    private static func write(_ view: NSView, scale: CGFloat?, to path: String) -> Bool {
+        view.layoutSubtreeIfNeeded()
+        let cached: NSBitmapImageRep?
+        if let scale {
+            cached = NSBitmapImageRep(bitmapDataPlanes: nil,
+                                      pixelsWide: Int((view.bounds.width * scale).rounded()),
+                                      pixelsHigh: Int((view.bounds.height * scale).rounded()),
+                                      bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                      colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)
+            cached?.size = view.bounds.size
+        } else {
+            cached = view.bitmapImageRepForCachingDisplay(in: view.bounds)
+        }
+        guard let rep = cached else { return false }
+        view.cacheDisplay(in: view.bounds, to: rep)
+        makeOpaque(rep, inset: Int((cornerRadius * CGFloat(rep.pixelsWide) / view.bounds.width).rounded(.up)))
+        guard let png = rep.representation(using: .png, properties: [:]) else { return false }
+        return (try? png.write(to: URL(fileURLWithPath: path))) != nil
+    }
+
+    /// The off-screen capture leaves the slider knobs half transparent, where a real window shows them solid.
+    /// Inside the rounded corners the menu has no see-through parts, so that area is laid over white.
+    private static func makeOpaque(_ rep: NSBitmapImageRep, inset: Int) {
+        guard rep.bitsPerSample == 8, rep.samplesPerPixel == 4, !rep.isPlanar, let data = rep.bitmapData,
+              rep.pixelsWide > 2 * inset, rep.pixelsHigh > 2 * inset else { return }
+        let alphaFirst = rep.bitmapFormat.contains(.alphaFirst)
+        let premultiplied = !rep.bitmapFormat.contains(.alphaNonpremultiplied)
+        let alphaIndex = alphaFirst ? 0 : 3
+        let colorIndexes = alphaFirst ? [1, 2, 3] : [0, 1, 2]
+        for y in inset..<(rep.pixelsHigh - inset) {
+            let row = data + y * rep.bytesPerRow
+            for x in inset..<(rep.pixelsWide - inset) {
+                let pixel = row + x * 4
+                let alpha = Int(pixel[alphaIndex])
+                if alpha == 255 { continue }
+                for index in colorIndexes {
+                    let value = Int(pixel[index])
+                    let solid = premultiplied ? value + 255 - alpha : (value * alpha + 255 * (255 - alpha)) / 255
+                    pixel[index] = UInt8(min(255, solid))
+                }
+                pixel[alphaIndex] = 255
             }
         }
     }
