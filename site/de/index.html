@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="Enrico Franke">
 <meta property="og:locale" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://mixfox.enricofranke.com/assets/og.jpg">
+<meta property="og:image" content="https://mixfox.enricofranke.com/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mixfox: Lautstärke pro App für macOS, in der Menüleiste">
@@ -26,12 +26,12 @@
 <meta name="twitter:site" content="@EnricoFran9383">
 <meta name="twitter:title" content="Mixfox – Lautstärke am Mac für jede App einzeln">
 <meta name="twitter:description" content="Ein Regler für jede App, in der Menüleiste. Kostenlos, Open Source, ohne Audiotreiber.">
-<meta name="twitter:image" content="https://mixfox.enricofranke.com/assets/og.jpg">
-<link rel="icon" href="/assets/icon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta name="twitter:image" content="https://mixfox.enricofranke.com/assets/og.jpg?v=2">
+<link rel="icon" href="/assets/icon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png?v=2">
 <link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,12 +53,12 @@
       "url": "https://mixfox.enricofranke.com/de/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 14.2 oder neuer",
-      "softwareVersion": "0.1.0",
+      "softwareVersion": "0.1.1",
       "datePublished": "2026-11-29",
       "downloadUrl": "https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip",
       "installUrl": "https://mixfox.enricofranke.com/de/#installieren",
-      "screenshot": "https://mixfox.enricofranke.com/assets/screenshot-de.png",
-      "image": "https://mixfox.enricofranke.com/assets/icon-512.png",
+      "screenshot": "https://mixfox.enricofranke.com/assets/screenshot-de.png?v=2",
+      "image": "https://mixfox.enricofranke.com/assets/icon-512.png?v=2",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "license": "https://opensource.org/licenses/MIT",
@@ -66,8 +66,10 @@
       "sameAs": "https://github.com/enricofranke/mixfox",
       "author": {
         "@type": "Person",
+        "@id": "https://enricofranke.com/#person",
         "name": "Enrico Franke",
         "url": "https://enricofranke.com/",
+        "image": "https://enricofranke.com/assets/portrait.jpeg",
         "sameAs": "https://github.com/enricofranke"
       }
     },
@@ -109,6 +111,7 @@
       <a href="#faq">FAQ</a>
       <a href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">GITHUB ↗</a>
     </nav>
+    <a class="head-dl" href="https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip">DOWNLOAD ↓</a>
     <div class="lang">
       <a href="/de/" hreflang="de" aria-label="Deutsch" aria-current="page">DE</a>
       <a href="/" hreflang="en" aria-label="English">EN</a>
@@ -126,21 +129,26 @@
   </nav>
 
   <section class="hero mid">
+    <div class="hero-dots" aria-hidden="true"></div>
     <div>
-      <img class="app-icon" src="/assets/icon-180.png" alt="" width="76" height="76">
+      <img class="app-icon" src="/assets/icon-180.png?v=2" alt="" width="84" height="84">
       <div class="kicker">OPEN SOURCE · MACOS · MIT</div>
-      <h1 class="long">Mixfox: Lautstärke am Mac für jede App einzeln regeln</h1>
+      <h1 class="long">Mixfox: Lautstärke am Mac <span class="hl">für jede App einzeln regeln</span></h1>
       <p class="lead"><strong>Mixfox</strong> sitzt in der Menüleiste und gibt jeder App einen eigenen Lautstärkeregler. Dreh den Call leiser und lass das Video laut, oder schalte eine App stumm, ohne den Rest anzufassen. Kostenlos, Open Source und ohne Audiotreiber.</p>
       <div class="btns">
         <a class="btn btn-primary" href="https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip">FÜR MAC LADEN ↓</a>
         <a class="btn btn-ghost" href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">AUF GITHUB ANSEHEN ↗</a>
       </div>
-      <p class="dl-note">Version 0.1.0 für macOS 14.2 oder neuer, Apple-Chip und Intel. Mit Developer ID signiert und von Apple notarisiert.</p>
+      <p class="dl-note">Version 0.1.1 für macOS 14.2 oder neuer, Apple-Chip und Intel. Mit Developer ID signiert und von Apple notarisiert.</p>
     </div>
     <div>
-      <figure class="media shot">
-        <div class="frame">
-          <img src="/assets/screenshot-de.png" alt="Das Mixfox-Menü unter macOS: Ausgabe- und Eingabegerät mit ihrer Lautstärke, darunter pro App ein Lautstärkeregler und eine Stummtaste" width="340" height="413">
+      <figure class="shot">
+        <div class="shot-stage">
+          <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+          <picture>
+            <source srcset="/assets/screenshot-de.png?v=2" media="(prefers-reduced-motion: reduce)">
+            <img src="/assets/demo-de.webp" alt="Das Mixfox-Menü unter macOS: Ausgabe- und Eingabegerät mit ihrer Lautstärke, darunter pro App ein Lautstärkeregler und eine Stummtaste. Zoom wird auf 30 Prozent gedreht, Music auf 65 Prozent und Discord stummgeschaltet, Safari bleibt auf 100 Prozent." width="680" height="826" fetchpriority="high">
+          </picture>
         </div>
         <figcaption>DAS MIXFOX-MENÜ, VON DER APP SELBST GERENDERT, MIT BEISPIEL-GERÄTEN UND -APPS</figcaption>
       </figure>
@@ -148,7 +156,7 @@
         <div class="term-bar"><span>HOMEBREW</span><button type="button" class="copy-btn" data-copy="cmd-hero" data-done="KOPIERT">KOPIEREN</button></div>
         <pre id="cmd-hero"><span class="t-p">$ </span>brew install --cask enricofranke/tap/mixfox</pre>
       </div>
-      <p class="status"><b>STATUS: ERSTE VERSION (v0.1.0)</b> · MACOS 14.2+ · NICHT MIT APPLE VERBUNDEN</p>
+      <p class="status"><b>VERSION 0.1.1</b> · MACOS 14.2+ · NICHT MIT APPLE VERBUNDEN</p>
     </div>
   </section>
 
@@ -183,7 +191,7 @@
       <div><span class="n">05</span><h3>Fällt sicher aus</h3><p>Wird Mixfox beendet oder stürzt es ab, hat jede App sofort wieder ihre normale Lautstärke. Keine App bleibt stumm.</p></div>
       <div><span class="n">06</span><h3>Menüleiste oder Fenster</h3><p>Mixfox lebt in der Menüleiste. Öffnest du es ein zweites Mal, erscheint derselbe Mixer als kleines Fenster, falls das Symbol hinter der Notch verschwindet.</p></div>
       <div><span class="n">07</span><h3>Deutsch und Englisch</h3><p>Die App folgt der Sprache deines Macs.</p></div>
-      <div><span class="n">08</span><h3>Klein und offen</h3><p>Rund 1.400 Zeilen Swift, keine Abhängigkeiten, MIT-Lizenz. Du kannst alles nachlesen.</p></div>
+      <div><span class="n">08</span><h3>Klein und offen</h3><p>Rund 1.500 Zeilen Swift, keine Abhängigkeiten, MIT-Lizenz. Du kannst alles nachlesen.</p></div>
     </div>
   </section>
 
@@ -215,30 +223,43 @@
   <section class="sec" id="eine-app">
     <div class="sec-head"><h2>Eine App leiser machen, ohne alles leiser zu stellen</h2><span>04</span></div>
     <div class="cols">
-      <ul class="limits">
-        <li><span>01</span><div>Starte den Call wie immer. Zoom, oder jede andere App, die Ton abspielt, erscheint in Mixfox mit eigener Zeile.</div></li>
-        <li><span>02</span><div>Öffne Mixfox in der Menüleiste und zieh den Regler dieser App runter.</div></li>
-        <li><span>03</span><div>Lass die Lautstärke des Macs, wo sie ist. Musik, Videos und alle anderen Apps spielen gleich laut weiter.</div></li>
-        <li><span>04</span><div>Spielt die App das nächste Mal Ton ab, stellt Mixfox deine Lautstärke wieder ein.</div></li>
-      </ul>
-      <div class="prose">
-        <p>Der Klassiker ist der Videocall: Der Call soll leiser werden, aber die Musik oder das Video sollen bleiben, wie sie sind. <strong>Mixfox ist während eines Zoom-Calls entstanden und dort zum ersten Mal benutzt worden.</strong></p>
-        <p>Genauso funktioniert es mit jeder App, die über macOS Ton abspielt: Call-Apps, Browser, Musikplayer, Spiele.</p>
-        <p>Ein Browser zählt als eine App, alle seine Tabs teilen sich also einen Regler.</p>
+      <div>
+        <ul class="limits">
+          <li><span>01</span><div>Starte den Call wie immer. Zoom, oder jede andere App, die Ton abspielt, erscheint in Mixfox mit eigener Zeile.</div></li>
+          <li><span>02</span><div>Öffne Mixfox in der Menüleiste und zieh den Regler dieser App runter.</div></li>
+          <li><span>03</span><div>Lass die Lautstärke des Macs, wo sie ist. Musik, Videos und alle anderen Apps spielen gleich laut weiter.</div></li>
+          <li><span>04</span><div>Spielt die App das nächste Mal Ton ab, stellt Mixfox deine Lautstärke wieder ein.</div></li>
+        </ul>
+        <p class="note">Ein Browser zählt als eine App, alle seine Tabs teilen sich also einen Regler.</p>
+      </div>
+      <div>
+        <figure class="media">
+          <img src="/assets/apps-de.png?v=2" alt="Ausschnitt aus dem Mixfox-Menü: Zoom auf 30 Prozent gedreht, Safari bleibt auf 100 Prozent" width="1020" height="590" loading="lazy">
+          <figcaption>AUSSCHNITT AUS DEMSELBEN MENÜ: ZOOM AUF 30 %, SAFARI WEITER AUF 100 %</figcaption>
+        </figure>
+        <div class="prose">
+          <p>Der Klassiker ist der Videocall: Der Call soll leiser werden, aber die Musik oder das Video sollen bleiben, wie sie sind. <strong>Mixfox ist während eines Zoom-Calls entstanden und dort zum ersten Mal benutzt worden.</strong></p>
+          <p>Genauso funktioniert es mit jeder App, die über macOS Ton abspielt: Call-Apps, Browser, Musikplayer, Spiele.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="technik">
     <div class="sec-head"><h2>So funktioniert's: Core Audio Process Taps statt Audiotreiber</h2><span>05</span></div>
+    <div class="flow four">
+      <div><span class="lbl">01 · APP</span><h3>Eine App spielt Ton</h3><p>Zum Beispiel Zoom, zusammen mit den Hilfsprozessen, die es startet.</p></div>
+      <div><span class="lbl">02 · TAP</span><h3>Mixfox greift ihn ab</h3><p>Der Tap schaltet die eigene Ausgabe der App stumm, aber nur solange Mixfox ihn ausliest.</p></div>
+      <div class="hl"><span class="lbl">03 · PEGEL</span><h3>Vom Regler skaliert</h3><p>Im Audio-Thread wird der abgegriffene Ton auf den Pegel gebracht, den du eingestellt hast.</p></div>
+      <div><span class="lbl">04 · AUSGABE</span><h3>Dein Ausgabegerät</h3><p>Dasselbe Gerät wie vorher. Dazwischen sitzt kein virtuelles Gerät.</p></div>
+    </div>
+    <p class="flow-note">APPS AUF 100 % WERDEN GAR NICHT ABGEGRIFFEN. SIE SPIELEN DIREKT AUF DAS AUSGABEGERÄT.</p>
     <div class="cols">
-      <ul class="limits">
-        <li><span>01</span><div>Für jede App, die du leiser drehst, legt Mixfox einen <strong>Tap</strong> auf den Ton dieser App. Der Tap schaltet die eigene Ausgabe der App stumm, aber nur solange Mixfox ihn ausliest.</div></li>
-        <li><span>02</span><div>Aus dem Ausgabegerät der App und diesem Tap baut es ein privates Gerät. In deiner Liste der Tongeräte taucht nichts auf.</div></li>
-        <li><span>03</span><div>Im Audio-Thread kopiert es den abgegriffenen Ton auf das Ausgabegerät, multipliziert mit dem Wert des Reglers.</div></li>
-      </ul>
       <div class="prose">
         <p>Ältere Lautstärkemixer für den Mac installieren ein virtuelles Audiogerät und schicken den gesamten Ton hindurch. Process Taps, die Apple mit macOS 14.2 eingeführt hat, machen das überflüssig.</p>
+        <p>Für den Tap baut Mixfox aus dem Ausgabegerät der App und diesem Tap ein privates Gerät. In deiner Liste der Tongeräte taucht nichts auf.</p>
+      </div>
+      <div class="prose">
         <p>Hilfsprozesse, etwa der Audio-Dienst eines Browsers, zählen zu der App, der sie gehören. Zwei Minuten nachdem eine App verstummt ist, wird ihr Tap wieder entfernt, <strong>damit der Mac weiterhin von selbst in den Ruhezustand gehen kann</strong>.</p>
         <p>Der Quelltext liegt auf <a href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">GitHub</a>.</p>
       </div>
@@ -295,16 +316,36 @@
     </div>
   </section>
 
-  <section class="sec" id="autor">
+  <section class="sec" id="download">
     <div class="cta-box">
       <div>
-        <h2>Gebaut von Enrico Franke</h2>
-        <p>Ich bin Founder vom Bodensee und baue Softwareprodukte. Wenn es ein Werkzeug, das ich brauche, nicht so gibt, wie ich es will, baue ich es selbst und stelle es online. Mixfox ist eins davon. Beiträge sind willkommen; für größere Änderungen bitte zuerst ein Issue öffnen.</p>
+        <h2>Mixfox laden</h2>
+        <p>Kostenlos und Open Source. Version 0.1.1 für macOS 14.2 oder neuer, Apple-Chip und Intel, mit Developer ID signiert und von Apple notarisiert.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://github.com/enricofranke/mixfox/releases/latest/download/Mixfox.zip">FÜR MAC LADEN ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">AUF GITHUB ANSEHEN ↗</a>
+        </div>
       </div>
-      <div class="btns">
-        <a class="btn btn-primary" href="https://github.com/enricofranke/mixfox" target="_blank" rel="noopener">REPOSITORY ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/enricofranke/mixfox/issues" target="_blank" rel="noopener">ISSUES ↗</a>
-        <a class="btn btn-ghost" href="https://enricofranke.com/#opensource">WEITERE PROJEKTE</a>
+      <div class="term">
+        <div class="term-bar"><span>HOMEBREW</span><button type="button" class="copy-btn" data-copy="cmd-end" data-done="KOPIERT">KOPIEREN</button></div>
+        <pre id="cmd-end"><span class="t-p">$ </span>brew install --cask enricofranke/tap/mixfox</pre>
+      </div>
+    </div>
+
+    <div class="author" id="autor">
+      <figure class="author-photo">
+        <img src="/assets/enrico-franke.jpg" alt="Porträt von Enrico Franke" width="450" height="562" loading="lazy">
+      </figure>
+      <div>
+        <div class="kicker">GEBAUT VON</div>
+        <h2>Enrico Franke</h2>
+        <p>Ich bin Founder vom Bodensee. Ich baue SaaS- und KI-Produkte, bootstrapped, darunter ezfox, packfox, invfox und ZunderTrack.</p>
+        <p>Wenn es ein Werkzeug, das ich brauche, nicht so gibt, wie ich es will, baue ich es selbst und stelle es online. Mixfox ist eins davon. Beiträge sind willkommen; für größere Änderungen bitte zuerst ein <a href="https://github.com/enricofranke/mixfox/issues" target="_blank" rel="noopener">Issue</a> öffnen.</p>
+        <div class="btns">
+          <a class="btn btn-ghost" href="https://enricofranke.com/">ENRICOFRANKE.COM →</a>
+          <a class="btn btn-ghost" href="https://enricofranke.com/#opensource">MEHR OPEN SOURCE →</a>
+          <a class="btn btn-ghost" href="https://enricofranke.com/#letter">NEWSLETTER →</a>
+        </div>
       </div>
     </div>
     <p class="disclaimer">Mixfox ist weder mit Apple noch mit Zoom oder den Herstellern der hier gezeigten Apps verbunden. App-Namen und Symbole gehören ihren Inhabern. MIT-Lizenz.</p>

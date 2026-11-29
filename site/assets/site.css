@@ -235,12 +235,78 @@ img,video{max-width:100%;}
   .toc a{padding:16px 18px;font-size:16px;}
 }
 
-/* Mixfox: app icon above the title, and the menu screenshot at its real size
-   instead of stretched to the column width. */
-.hero.mid{align-items:center;}
-.app-icon{display:block;width:76px;height:76px;margin:0 0 20px -7px;}
-.media.shot .frame{display:flex;justify-content:center;padding:44px 20px;}
-.media.shot img{width:340px;max-width:100%;height:auto;}
-.term.solo{margin-top:16px;}
+/* ---------- Mixfox ---------- */
+
+/* Header: the download stays one click away. */
+.head-dl{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;padding:8px 12px;border-radius:2px;background:var(--accent);color:#0c0c0b;white-space:nowrap;}
+.head-dl:hover{color:#0c0c0b;}
+
+/* Hero: the dot grid and the corner marks of enricofranke.com, with the menu
+   standing free on it the way the portrait does there. */
+.hero.mid{position:relative;align-items:center;}
+.hero.mid > *{position:relative;z-index:1;}
+.hero.mid > .hero-dots{position:absolute;z-index:0;inset:-20px -40px 0;pointer-events:none;
+  background-image:radial-gradient(rgba(244,243,239,0.16) 1px,transparent 1.4px);background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 58% 78% at 76% 44%,#000 10%,transparent 76%);mask-image:radial-gradient(ellipse 58% 78% at 76% 44%,#000 10%,transparent 76%);}
+.app-icon{display:block;width:84px;height:84px;margin:0 0 18px -8px;}
+h1 .hl{color:var(--accent);}
 .dl-note{font-size:15px;line-height:1.6;color:rgba(244,243,239,0.55);margin:18px 0 0;max-width:56ch;}
+.shot{margin:0;}
+.shot-stage{position:relative;display:flex;justify-content:center;padding:34px 0 30px;}
+.shot-stage::before{content:"";position:absolute;inset:-8% -4%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 50% at 50% 48%,rgba(150,152,144,0.26),rgba(74,75,70,0.12) 50%,transparent 76%);}
+.shot-stage picture{position:relative;display:block;max-width:100%;}
+.shot-stage img{position:relative;display:block;width:380px;max-width:100%;height:auto;filter:drop-shadow(0 28px 50px rgba(0,0,0,0.6));}
+.corner{position:absolute;width:14px;height:14px;border:1px solid rgba(244,243,239,0.35);pointer-events:none;}
+.corner.tl{left:7%;top:0;border-right:0;border-bottom:0;}
+.corner.tr{right:7%;top:0;border-left:0;border-bottom:0;}
+.corner.bl{left:7%;bottom:0;border-right:0;border-top:0;}
+.corner.br{right:7%;bottom:0;border-left:0;border-top:0;}
+.shot figcaption{font-family:var(--mono);font-size:11px;letter-spacing:0.05em;line-height:1.6;color:var(--dim);text-align:center;margin:14px 0 22px;}
+
+/* Numbers: only the first one in the accent colour, as on the home page. */
+.stats > div + div b{color:var(--ink);}
+
+/* Detail screenshot next to the steps */
+.media + .prose{margin-top:28px;}
+.limits + .note{margin-top:18px;}
 .note code{white-space:nowrap;}
+
+/* Signal path in four steps */
+.flow.four{grid-template-columns:repeat(4,minmax(0,1fr));}
+.flow p{font-size:14.5px;line-height:1.6;color:rgba(244,243,239,0.6);margin:0;}
+.flow-note{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;line-height:1.7;color:var(--dim);margin:16px 0 44px;}
+
+/* Download box and the person behind it */
+.cta-box p + .btns{margin-top:26px;}
+.author{display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;align-items:center;margin-top:88px;}
+.author-photo{position:relative;margin:0;border:1px solid var(--line);background:#080807;}
+.author-photo img{display:block;width:100%;height:auto;}
+.author .kicker{margin-bottom:14px;}
+.author h2{font-size:clamp(28px,3.6vw,50px);font-weight:500;letter-spacing:-0.035em;line-height:1.04;margin:0 0 20px;}
+.author p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 0 14px;max-width:62ch;}
+.author .btns{margin-top:28px;}
+.author + .disclaimer{margin-top:72px;}
+
+@media (max-width:1020px){
+  .flow.four{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .flow.four > div:last-child{grid-column:auto;}
+}
+@media (max-width:820px){
+  .head-dl{display:none;}
+  .hero.mid > .hero-dots{inset:0 -20px;-webkit-mask-image:radial-gradient(ellipse 90% 40% at 50% 74%,#000 10%,transparent 76%);mask-image:radial-gradient(ellipse 90% 40% at 50% 74%,#000 10%,transparent 76%);}
+  .app-icon{width:72px;height:72px;}
+  .shot-stage{padding:26px 0 24px;}
+  .shot-stage img{width:300px;}
+  .hero.mid .btns .btn{flex:1 1 100%;}
+  .cta-box .term pre{white-space:pre-wrap;overflow-wrap:anywhere;}
+  .corner.tl,.corner.bl{left:0;}
+  .corner.tr,.corner.br{right:0;}
+  .flow.four{grid-template-columns:minmax(0,1fr);}
+  .flow-note{margin-bottom:32px;}
+  .author{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:56px;}
+  .author-photo{width:190px;}
+  .author p{font-size:17px;}
+  .author .btns .btn{flex:1 1 100%;}
+  .author + .disclaimer{margin-top:48px;}
+}
