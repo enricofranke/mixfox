@@ -1,0 +1,16 @@
+"Output" = "Ausgabe";
+"Input" = "Eingabe";
+"Apps" = "Apps";
+"No app is playing audio right now." = "Gerade spielt keine App Ton ab.";
+"Launch at login" = "Beim Anmelden starten";
+"Quit" = "Beenden";
+"muted" = "stumm";
+"No device" = "Kein Gerät";
+"Volume is set on the device itself" = "Lautstärke wird am Gerät geregelt";
+"Mute" = "Stumm schalten";
+"Unmute" = "Ton wieder an";
+"Mixfox is not allowed to tap app audio yet" = "Mixfox darf den App-Ton noch nicht abgreifen";
+"Without the System Audio Recording permission the app sliders have no effect. Nothing is recorded or stored." = "Ohne die Erlaubnis „Systemaudio aufnehmen“ bleiben die App-Regler ohne Wirkung. Es wird nichts aufgenommen oder gespeichert.";
+"Open System Settings" = "Systemeinstellungen öffnen";
+"Allow" = "Erlauben";
+"This app's audio could not be tapped. It keeps playing unchanged." = "Der Ton dieser App ließ sich nicht abgreifen. Sie läuft unverändert weiter.";
